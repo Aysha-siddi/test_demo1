@@ -1,0 +1,162 @@
+*{
+     box-sizing: border-box;
+}
+.grid-container {
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'header' 'caption' 'collection' 'about';
+    background-color: white;
+   
+}
+.header {
+    display: grid;
+    grid-area: header;
+    grid-template-columns: 1fr 1fr 1fr;
+
+
+}
+p.header {
+    cursor: pointer;
+    padding-left: 30px;
+}
+h2.header {
+    place-content: center center;
+    color: brown;
+}
+.caption {
+    display: grid;
+    grid-area: caption;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    background-color: antiquewhite;
+    position: relative;
+    overflow: hidden;
+}
+.caption-text {
+    align-items: center;
+    margin-bottom: 10px;
+}
+h2.caption-text{
+    font-weight: bold;
+}
+p.caption-text{
+    color: gray;
+    align-items: center;
+   
+}
+.caption-text button {
+    color: white;
+    background-color: #a06a50;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    padding: 12px 25px;
+    transition: width 4s, background-color 3s ease-out 2;
+}
+.caption-text button:hover{
+    width: 200px;
+    background-color: blueviolet;
+}
+.caption-logo {
+    justify-items: end;
+    align-items: center;
+}
+.caption-logo img {
+    max-width: 200px;
+    height: 200px;
+}
+.caption-logo:hover {
+    transform: scale(2,2);
+}
+.collection {
+    text-align: center;
+}    
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+
+
+}
+.collection-grid div {
+    background-color: #a06a50;
+    text-align: center;
+    align-content: center;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    animation: myAnimation 4s;
+    gap: 15px;
+}
+@keyframes myAnimation {
+    from {background-color: #a06a50;}
+    to {background-color: beige;}
+}
+.about {
+    place-items: center;
+    align-items: center;
+
+
+}
+@media(max-width: 992px) {
+    .header {
+        grid-template-columns: 1fr 1fr;
+    }
+    h2.header {
+        justify-self:center;
+    }
+    .caption {
+        grid-template-columns: 1fr auto;
+        text-align: center;
+        gap: 10px;
+    }
+    .caption-text {
+        text-align: left;
+    }
+    .caption-logo img {
+        width: 150px;
+        height: auto;
+    }
+    .collection {
+        text-align: center;
+    }
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .collection-grid div {
+        grid-template-columns: 50px;
+    }
+    .about {
+        text-align: center;
+    }
+    @media (max-width: 600px) {
+        .header {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .caption {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .caption-text{
+            text-align: center;
+        }
+        .caption-logo {
+            justify-self: center;
+            align-self: center;
+            margin-top: 10px;
+           
+        }
+        .caption-logo img {
+            width: 100px;
+            height: 100px;
+        }
+        .collection-grid {
+            grid-template-columns: 1fr;
+        }
+        .about {
+            text-align: center;
+        }      
+    }
+}
+
